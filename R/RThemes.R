@@ -75,15 +75,30 @@ theme_neat <- function(transparent = TRUE) {
 #' Blue scale fill for neat theme
 #' @param ... Arguments passed to scale_fill_manual
 #' @export
-scale_fill_neat <- function(...) {
+scale_fill_blue <- function(...) {
   ggplot2::scale_fill_manual(values = palette_blue, ...)
 }
 
 #' Blue scale color for neat theme
 #' @param ... Arguments passed to scale_color_manual
 #' @export
-scale_color_neat <- function(...) {
+scale_color_blue <- function(...) {
   ggplot2::scale_color_manual(values = palette_blue, ...)
+}
+
+
+#' Red scale fill for neat theme
+#' @param ... Arguments passed to scale_fill_manual
+#' @export
+scale_fill_red <- function(...) {
+  ggplot2::scale_fill_manual(values = palette_red, ...)
+}
+
+#' Red scale color for neat theme
+#' @param ... Arguments passed to scale_color_manual
+#' @export
+scale_color_red <- function(...) {
+  ggplot2::scale_color_manual(values = palette_red, ...)
 }
 
 
