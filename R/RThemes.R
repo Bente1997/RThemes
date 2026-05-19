@@ -14,13 +14,29 @@ palette_red <- c("#BE1622", "#304367", "#A3BE8C", "#EBCB8B", "#88C0D0", "#B48EAD
 #' @param transparent Logical. If TRUE, removes background fills.
 #' @return An R theme to be used with ggplot2 plots.
 #' @export
-theme_neat <- function(transparent = TRUE) {
+theme_neat <- function(
+    transparent = TRUE,
+    main_font = NULL
+) {
 
-  # Ensure fonts are loaded (Note: this can be slow on Windows)
-  extrafont::loadfonts(device = "win", quiet = TRUE)
+  if (is.null(main_font)) {
+
+    is_html <- knitr::is_html_output()
+
+    is_latex <- knitr::is_latex_output()
+
+    main_font <- if (interactive() || is_html || is_latex) {
+      "Roboto"
+    } else {
+      "sans"
+    }
+  }
+
+  if (.Platform$OS.type == "windows" && main_font == "Roboto") {
+    extrafont::loadfonts(device = "win", quiet = TRUE)
+  }
 
   bg_color <- if (transparent) "transparent" else "white"
-  main_font <- "Roboto"
 
   ggplot2::theme_minimal(base_size = 12, base_family = main_font) %+replace%
     ggplot2::theme(
